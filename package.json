@@ -1,0 +1,23 @@
+{
+  "name": "mizuhari",
+  "version": "1.0.0",
+  "description": "Pre-publish leak detector for npm packages — catches source maps, secrets, and debug artifacts before they ship",
+  "keywords": ["npm", "security", "source-map", "leak", "secrets", "pre-publish", "ci", "sarif"],
+  "bin": { "mizuhari": "./dist/index.js" },
+  "main": "./dist/index.js",
+  "files": ["dist/", "README.md", "LICENSE"],
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && node --test --experimental-transform-types --test-reporter spec tests/types.test.ts tests/packer.test.ts tests/checks/sourcemaps.test.ts tests/checks/secrets.test.ts tests/checks/debug.test.ts tests/checks/size.test.ts tests/checks/ignore.test.ts tests/checks/internal.test.ts tests/integration/scan.test.ts tests/integration/output.test.ts tests/integration/cli.test.ts",
+    "prepublishOnly": "npm run build && npm test",
+    "lint": "tsc --noEmit"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "@types/node": "^20.11.0"
+  }
+}

@@ -1,8 +1,8 @@
 {
-  "name": "mizuhari",
+  "name": "@kitsune-agent/mizuhari",
   "version": "1.0.0",
   "description": "Pre-publish leak detector for npm packages — catches source maps, secrets, and debug artifacts before they ship",
-  "keywords": ["npm", "security", "source-map", "leak", "secrets", "pre-publish", "ci", "sarif"],
+  "keywords": ["npm", "security", "source-map", "leak", "secrets", "pre-publish", "ci", "sarif", "supply-chain", "scanner", "cli", "deterministic", "ai-free", "audit", "publish"],
   "bin": { "mizuhari": "./dist/index.js" },
   "main": "./dist/index.js",
   "files": ["dist/", "README.md", "LICENSE"],
@@ -14,7 +14,18 @@
     "prepublishOnly": "npm run build && npm test",
     "lint": "tsc --noEmit"
   },
-  "author": "",
+  "author": "kitsune-agent",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kitsune-agent/mizuhari.git"
+  },
+  "homepage": "https://github.com/kitsune-agent/mizuhari#readme",
+  "bugs": {
+    "url": "https://github.com/kitsune-agent/mizuhari/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "license": "MIT",
   "devDependencies": {
     "typescript": "^5.4.0",
